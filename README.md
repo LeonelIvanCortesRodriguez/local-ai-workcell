@@ -88,6 +88,14 @@ python -m workcell.cli verify --output out
 
 Open `out/index.html`. The output directory must be absent or empty. The committed [`index.html`](index.html) is the same synthetic run; refresh it with `python scripts/refresh_demo.py`.
 
+To review two moments from the demo replay, use the [frame proof strip skill](.agents/skills/frame-proof-strip/SKILL.md) or run the command below with FFmpeg and FFprobe on PATH.
+
+```bash
+python -m workcell.cli proof-strip --input docs/brand/replay.mp4 --output out/replay-proof.png
+```
+
+The command verifies a 736 × 224 RGB PNG showing frames 6 and 42 before saving it to a new path. The video needs at least 43 decoded frames.
+
 For v0.2, install Tesseract from its official package, then:
 
 ```bash

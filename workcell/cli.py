@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .core import Workcell, WorkcellError, canonical_json, verify_job
+from .proof import proof_strip
 from .view import render_status
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,10 +61,19 @@ def verify(output: Path) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Local AI Workcell synthetic simulation")
-    parser.add_argument("command", choices=("demo", "verify"))
+    parser.add_argument("command", choices=("demo", "verify", "proof-strip"))
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--input", type=Path, help="Local replay video for proof-strip")
     args = parser.parse_args()
+    if args.command == "proof-strip" and args.input is None:
+        parser.error("proof-strip requires --input")
+    if args.command != "proof-strip" and args.input is not None:
+        parser.error("--input is only used by proof-strip")
     try:
+        if args.command == "proof-strip":
+            digest = proof_strip(args.input, args.output)
+            print(f"WORKCELL_PROOF_STRIP_OK frames=6,42 sha256={digest}")
+            return
         items = demo(args.output) if args.command == "demo" else verify(args.output)
     except (WorkcellError, OSError, ValueError, KeyError) as exc:
         parser.exit(1, f"WORKCELL_ERROR: {exc}\n")

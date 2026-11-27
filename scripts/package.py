@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = (".gitattributes", ".gitignore", "README.md", "PRODUCT.md", "DESIGN.md", "LICENSE", "SECURITY.md", "THIRD_PARTY_NOTICES.md", "pyproject.toml", "index.html")
+FILES += (".agents/skills/frame-proof-strip/SKILL.md",)
 DIRECTORIES = (".github", "assets", "workcell", "fixtures", "tests", "scripts", "docs")
 SKIP = {"__pycache__", ".pytest_cache", "test-results"}
 

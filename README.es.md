@@ -90,6 +90,14 @@ python -m workcell.cli verify --output out
 
 Abre `out/index.html`. El directorio de salida debe no existir o estar vacío. El [`index.html`](index.html) incluido es la misma corrida sintética; actualízalo con `python scripts/refresh_demo.py`.
 
+Para revisar dos momentos de la repetición, usa la [habilidad de comparación de fotogramas](.agents/skills/frame-proof-strip/SKILL.md) o ejecuta el comando con FFmpeg y FFprobe disponibles en PATH.
+
+```bash
+python -m workcell.cli proof-strip --input docs/brand/replay.mp4 --output out/replay-proof.png
+```
+
+El comando verifica un PNG RGB de 736 × 224 con los fotogramas 6 y 42 antes de guardarlo en una ruta nueva. El video debe tener al menos 43 fotogramas decodificados.
+
 Para v0.2, instala Tesseract desde su paquete oficial y luego:
 
 ```bash
