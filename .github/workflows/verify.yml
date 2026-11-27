@@ -16,10 +16,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install OCR engine for synthetic v0.2 fixture
+      - name: Install OCR and video proof tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y tesseract-ocr
+          sudo apt-get install -y tesseract-ocr ffmpeg
+          ffmpeg -version
+          ffprobe -version
       - name: Unit and integration tests
         env:
           WORKCELL_V2_INTEGRATION: '1'
